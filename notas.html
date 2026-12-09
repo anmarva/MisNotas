@@ -73,7 +73,7 @@ th .hd{display:block;text-align:center;line-height:1}
 tr.ov,th.ov{outline:3px solid var(--accent);outline-offset:-3px}
 .fab-add{position:fixed;right:24px;bottom:24px;z-index:30;width:56px;height:56px;border:0;border-radius:var(--radius-full);background:linear-gradient(135deg,var(--accent),var(--accent-d));color:#fff;font-size:28px;line-height:1;cursor:pointer;box-shadow:var(--shadow-lg);transition:all .2s ease;display:flex;align-items:center;justify-content:center}
 .fab-add:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 16px 36px -8px rgba(13,148,136,.4)}
-/* gestión y resumen */
+/* gesti篓庐n y resumen */
 .gestion{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px;align-items:start}
 section{background:#fff;border:1px solid var(--line);border-radius:var(--radius-xl);padding:22px;box-shadow:var(--shadow-sm);transition:box-shadow .2s}
 section:hover{box-shadow:var(--shadow-md)}
@@ -146,7 +146,7 @@ td.fa{min-width:220px}
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <!-- Google Drive API v3 will be loaded dynamically -->
 </head><body>
-<header class="additio-navbar"><div class="additio-navbar__title"><span class="logo">N</span><span class="t">Cuaderno de notas</span></div><nav class="additio-tabs"><button class="additio-tab active" data-a="tab" data-v="n">Notas</button><button class="additio-tab" data-a="tab" data-v="a">Asistencias</button><button class="additio-tab" data-a="tab" data-v="e">Excursiones</button><button class="additio-tab" data-a="tab" data-v="r">Resumen</button><button class="additio-tab" data-a="tab" data-v="g">Gestión</button></nav><div style="display:flex;gap:8px;margin-left:auto"><button class="b" data-a="savebase" title="Guardar como base.json" style="width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center">💾</button><button class="send" data-a="exp" title="Descargar copia de seguridad (JSON)">Descargar copia</button></div></header>
+<header class="additio-navbar"><div class="additio-navbar__title"><span class="logo">N</span><span class="t">Cuaderno de notas</span></div><nav class="additio-tabs"><button class="additio-tab active" data-a="tab" data-v="n">Notas</button><button class="additio-tab" data-a="tab" data-v="a">Asistencias</button><button class="additio-tab" data-a="tab" data-v="e">Excursiones</button><button class="additio-tab" data-a="tab" data-v="r">Resumen</button><button class="additio-tab" data-a="tab" data-v="g">Gesti篓庐n</button></nav><div style="display:flex;gap:8px;margin-left:auto"><button class="b" data-a="savebase" title="Guardar como base.json" style="width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center">??</button><button class="send" data-a="exp" title="Descargar copia de seguridad (JSON)">Descargar copia</button></div></header>
 <main id="v"></main>
 <input type="file" id="imp" accept=".json" hidden>
 <input type="file" id="impsab" accept=".json" hidden>
@@ -160,7 +160,7 @@ const dcats=()=>[{id:'k1',name:'Conceptuales',color:'#fff2a8',pct:40},{id:'k2',n
 const def=()=>({cats:dcats(),
  types:[
   {id:'t1',name:'Nota 0-10',color:'#c8f0c8',kind:'num',opts:[]},
-  {id:'t2',name:'Sí / No',color:'#c6defa',kind:'opt',opts:[{l:'Sí',v:10},{l:'No',v:0}]},
+  {id:'t2',name:'S篓陋 / No',color:'#c6defa',kind:'opt',opts:[{l:'S篓陋',v:10},{l:'No',v:0}]},
   {id:'t3',name:'Cualitativa',color:'#dcdcdc',kind:'opt',opts:[{l:'Insuficiente',v:3},{l:'Suficiente',v:5},{l:'Bien',v:6},{l:'Notable',v:8},{l:'Sobresaliente',v:9}]}],
  courses:[],sheets:{},saberes:null,cur:{c:null,s:null}});
 
@@ -171,7 +171,7 @@ async function loadBaseJson(){
     if(res.ok){
       const data=await res.json();
       if(data.types && data.courses){
-        console.log('base.json cargado automáticamente');
+        console.log('base.json cargado autom篓垄ticamente');
         return data;
       }
     }
@@ -466,7 +466,7 @@ function mig(){
  if(!S.saberes)S.saberes=null;
  if(!S.att)S.att={};if(!S.ac)S.ac={};
  S.courses.forEach(c=>c.students.forEach(st=>{const A=S.att[st.id]||[];if(A.some(f=>!f.c)){if(!S.ac[c.id]||!S.ac[c.id].length)S.ac[c.id]=[{id:uid(),n:'Faltas'}];A.forEach(f=>{if(!f.c)f.c=S.ac[c.id][0].id})}}));if(!S.exc)S.exc={};if(!S.exm)S.exm={};
- if(!S.exTypes||!S.exTypes.length)S.exTypes=[{id:'x1',name:'Autorización',pay:false},{id:'x2',name:'Autorización + pago',pay:true}];
+ if(!S.exTypes||!S.exTypes.length)S.exTypes=[{id:'x1',name:'Autorizaci篓庐n',pay:false},{id:'x2',name:'Autorizaci篓庐n + pago',pay:true}];
  if(!S.cats||!S.cats.length)S.cats=dcats();
  Object.values(S.sheets).forEach(sh=>sh.cols.forEach(c=>{delete c.p;if(!S.cats.some(x=>x.id==c.k))c.k=S.cats[0].id}));
 }
@@ -503,7 +503,7 @@ function updMedia(){
  c.students.forEach(st=>{const el=document.getElementById('m_'+st.id);if(el)el.innerHTML=badge(avg(sh,st))});
 }
 function catTot(){return S.cats.reduce((a,c)=>a+(+c.pct||0),0)}
-function catSum(){const t=catTot(),e=document.getElementById('csum');if(e){e.textContent='Σ '+(+t.toFixed(1))+'%';e.style.color=Math.abs(t-100)>0.01?'#a33':'inherit'}}
+function catSum(){const t=catTot(),e=document.getElementById('csum');if(e){e.textContent='娄虏 '+(+t.toFixed(1))+'%';e.style.color=Math.abs(t-100)>0.01?'#a33':'inherit'}}
 const nz=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function guess(n){
  const sw=nz(n).split(/\W+/).filter(w=>w.length>3);let best=0,bs=-1;
@@ -525,15 +525,15 @@ function notas(){
  const c=S.courses.find(x=>x.id==S.cur.c),su=c&&c.subjects.find(x=>x.id==S.cur.s);
  const op=(l,cur)=>l.map(o=>`<option value="${o.id}" ${o.id==cur?'selected':''}>${esc(o.name)}</option>`).join('');
  let h=`<div class="bar"><select data-a="selc">${op(S.courses,S.cur.c)}</select><select data-a="sels">${c?op(c.subjects,S.cur.s):''}</select></div>`;
- if(!su)return h+'<p>Crea un curso y una asignatura en Gestión.</p>';
+ if(!su)return h+'<p>Crea un curso y una asignatura en Gesti篓庐n.</p>';
  const sh=sheet();
  h+='<div class="w gradebook-container"><table class="gradebook-table"><thead><tr><th>Alumno</th>';
  sh.cols.forEach(col=>{
-  h+=`<th data-cid="${col.id}" style="background:${cat(col.k).color}"><span class="hd" data-k="c" data-id="${col.id}" title="Arrastrar">⠿</span><input data-a="cn" data-c="${col.id}" value="${esc(col.n)}" placeholder="Elemento"><select data-a="ct" data-c="${col.id}" title="Forma de evaluación">${op(S.types,col.t)}</select><select data-a="ck" data-c="${col.id}" title="Tipo">${S.cats.map(k=>`<option value="${k.id}" ${k.id==col.k?'selected':''}>${esc(k.name)}</option>`).join('')}</select><button class="b" data-a="sab" data-c="${col.id}" title="${esc(tip(col)||'Elegir saberes')}">Saberes${(col.sab||[]).length?' ✓ '+col.sab.length:''}</button><button class="x" data-a="delcol" data-c="${col.id}" title="Eliminar columna">×</button></th>`;
+  h+=`<th data-cid="${col.id}" style="background:${cat(col.k).color}"><span class="hd" data-k="c" data-id="${col.id}" title="Arrastrar">?</span><input data-a="cn" data-c="${col.id}" value="${esc(col.n)}" placeholder="Elemento"><select data-a="ct" data-c="${col.id}" title="Forma de evaluaci篓庐n">${op(S.types,col.t)}</select><select data-a="ck" data-c="${col.id}" title="Tipo">${S.cats.map(k=>`<option value="${k.id}" ${k.id==col.k?'selected':''}>${esc(k.name)}</option>`).join('')}</select><button class="b" data-a="sab" data-c="${col.id}" title="${esc(tip(col)||'Elegir saberes')}">Saberes${(col.sab||[]).length?' ? '+col.sab.length:''}</button><button class="x" data-a="delcol" data-c="${col.id}" title="Eliminar columna">隆脕</button></th>`;
  });
  h+='<th>Media</th></tr></thead><tbody>';
  c.students.forEach(st=>{
-  h+=`<tr data-rid="${st.id}"><td><div class="student-cell"><span class="hd" data-k="r" data-id="${st.id}" title="Arrastrar">⠿</span><span class="student-avatar" style="background:hsl(${hue(st.id)} 70% 88%);color:hsl(${hue(st.id)} 55% 26%)">${esc(ini(st.n))}</span>${esc(st.n)}</div></td>`;
+  h+=`<tr data-rid="${st.id}"><td><div class="student-cell"><span class="hd" data-k="r" data-id="${st.id}" title="Arrastrar">?</span><span class="student-avatar" style="background:hsl(${hue(st.id)} 70% 88%);color:hsl(${hue(st.id)} 55% 26%)">${esc(ini(st.n))}</span>${esc(st.n)}</div></td>`;
   sh.cols.forEach(col=>{
    const t=type(col.t),g=sh.g[st.id+'|'+col.id]??'',lw=isLow(col,g)?'low':'';
    const at=`data-a="g" data-s="${st.id}" data-c="${col.id}"`;
@@ -543,7 +543,7 @@ function notas(){
   });
   h+=`<td class="m" id="m_${st.id}">${badge(avg(sh,st))}</td></tr>`;
  });
- return h+'</tbody></table></div>'+(c.students.length?'':'<p>Añade los alumnos del curso en Gestión.</p>')+'<button class="fab-add" data-a="addcol" title="Añadir columna">+</button>';
+ return h+'</tbody></table></div>'+(c.students.length?'':'<p>A?ade los alumnos del curso en Gesti篓庐n.</p>')+'<button class="fab-add" data-a="addcol" title="A?adir columna">+</button>';
 }
 const hoy=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const fd=d=>d?d.split('-').reverse().join('/'):'';
@@ -559,30 +559,30 @@ function courseBar(){
 }
 function asis(){
  const h=courseBar(),c=S.courses.find(x=>x.id==S.cur.c);
- if(!c)return h+'<p>Crea un curso en Gestión.</p>';
- if(!c.students.length)return h+'<p>Añade alumnos al curso en Gestión.</p>';
+ if(!c)return h+'<p>Crea un curso en Gesti篓庐n.</p>';
+ if(!c.students.length)return h+'<p>A?ade alumnos al curso en Gesti篓庐n.</p>';
  let L=S.ac[c.id];if(!L||!L.length)L=S.ac[c.id]=[{id:uid(),n:'Faltas'}];
  let t='<div class="w gradebook-container"><table class="gradebook-table"><thead><tr><th>Alumno</th><th>Total</th>';
- L.forEach(col=>{t+=`<th data-aid="${col.id}"><span class="hd" data-k="f" data-id="${col.id}" title="Arrastrar">⠿</span><input data-a="an" data-c="${col.id}" value="${esc(col.n)}" placeholder="Columna"><button class="x" data-a="delac" data-c="${col.id}" title="Eliminar columna">×</button></th>`});
+ L.forEach(col=>{t+=`<th data-aid="${col.id}"><span class="hd" data-k="f" data-id="${col.id}" title="Arrastrar">?</span><input data-a="an" data-c="${col.id}" value="${esc(col.n)}" placeholder="Columna"><button class="x" data-a="delac" data-c="${col.id}" title="Eliminar columna">隆脕</button></th>`});
  t+='</tr></thead><tbody>';
  c.students.forEach(st=>{
   const A=S.att[st.id]||[],nj=A.filter(f=>!f.j).length;
   t+=`<tr><td>${stu(st)}</td><td class="m">${A.length?`<span class="grade-badge ${nj?'grade--fail':'grade--excellent'}">${A.length}</span>`:''}${nj?`<br><small>${nj} sin justificar</small>`:''}</td>`;
   L.forEach(col=>{
-   t+='<td class="fa">'+A.filter(f=>f.c==col.id).map(f=>`<span class="fl ${f.j?'ok':'ko'}"><input type="checkbox" data-a="fj" data-s="${st.id}" data-f="${f.id}" ${f.j?'checked':''} title="Justificada"><span>${fd(f.d)}${f.t?' · '+esc(f.t):''}</span><button class="x" data-a="delf" data-s="${st.id}" data-f="${f.id}" title="Eliminar falta">×</button></span>`).join('')
-    +`<button class="add" data-a="addf" data-s="${st.id}" data-c="${col.id}" title="Añadir falta">+</button></td>`;
+   t+='<td class="fa">'+A.filter(f=>f.c==col.id).map(f=>`<span class="fl ${f.j?'ok':'ko'}"><input type="checkbox" data-a="fj" data-s="${st.id}" data-f="${f.id}" ${f.j?'checked':''} title="Justificada"><span>${fd(f.d)}${f.t?' 隆陇 '+esc(f.t):''}</span><button class="x" data-a="delf" data-s="${st.id}" data-f="${f.id}" title="Eliminar falta">隆脕</button></span>`).join('')
+    +`<button class="add" data-a="addf" data-s="${st.id}" data-c="${col.id}" title="A?adir falta">+</button></td>`;
   });
   t+='</tr>';
  });
- return h+t+'</tbody></table></div><button class="fab-add" data-a="addac" title="Añadir columna">+</button>';
+ return h+t+'</tbody></table></div><button class="fab-add" data-a="addac" title="A?adir columna">+</button>';
 }
 function excu(){
  const h=courseBar(),c=S.courses.find(x=>x.id==S.cur.c);
- if(!c)return h+'<p>Crea un curso en Gestión.</p>';
+ if(!c)return h+'<p>Crea un curso en Gesti篓庐n.</p>';
  const L=S.exc[c.id]||[],xt=id=>S.exTypes.find(t=>t.id==id)||S.exTypes[0];
- if(!c.students.length)return h+'<p>Añade alumnos al curso en Gestión.</p>';
+ if(!c.students.length)return h+'<p>A?ade alumnos al curso en Gesti篓庐n.</p>';
  let t='<div class="w gradebook-container"><table class="gradebook-table"><thead><tr><th>Alumno</th>';
- L.forEach(e=>{t+=`<th data-eid="${e.id}"><span class="hd" data-k="e" data-id="${e.id}" title="Arrastrar">⠿</span><input data-a="en" data-e="${e.id}" value="${esc(e.n)}" placeholder="Excursión"><input type="date" data-a="ed" data-e="${e.id}" value="${esc(e.d||'')}"><select data-a="et" data-e="${e.id}">${S.exTypes.map(x=>`<option value="${x.id}" ${x.id==e.t?'selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="x" data-a="delexc" data-e="${e.id}" title="Eliminar columna">×</button></th>`});
+ L.forEach(e=>{t+=`<th data-eid="${e.id}"><span class="hd" data-k="e" data-id="${e.id}" title="Arrastrar">?</span><input data-a="en" data-e="${e.id}" value="${esc(e.n)}" placeholder="Excursi篓庐n"><input type="date" data-a="ed" data-e="${e.id}" value="${esc(e.d||'')}"><select data-a="et" data-e="${e.id}">${S.exTypes.map(x=>`<option value="${x.id}" ${x.id==e.t?'selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="x" data-a="delexc" data-e="${e.id}" title="Eliminar columna">隆脕</button></th>`});
  t+='</tr></thead><tbody>';
  c.students.forEach(st=>{
   t+=`<tr><td>${stu(st)}</td>`;
@@ -593,19 +593,19 @@ function excu(){
   });
   t+='</tr>';
  });
- return h+(L.length?'':'<p>Pulsa + para añadir una excursión.</p>')+t+'</tbody></table></div><button class="fab-add" data-a="addexc" title="Añadir excursión">+</button>';
+ return h+(L.length?'':'<p>Pulsa + para a?adir una excursi篓庐n.</p>')+t+'</tbody></table></div><button class="fab-add" data-a="addexc" title="A?adir excursi篓庐n">+</button>';
 }
 let rc=null,rs=null;
 
 function resumen(){
  if(!S.courses.find(x=>x.id==rc))rc=S.cur.c||(S.courses[0]&&S.courses[0].id);
  const c=S.courses.find(x=>x.id==rc);
- if(!c)return '<p>Crea un curso en Gestión.</p>';
+ if(!c)return '<p>Crea un curso en Gesti篓庐n.</p>';
  if(!c.students.find(x=>x.id==rs))rs=c.students[0]?c.students[0].id:null;
  const op=(l,cur,f)=>l.map(o=>`<option value="${o.id}" ${o.id==cur?'selected':''}>${esc(f(o))}</option>`).join('');
  let h=`<div class="bar"><select data-a="rselc">${op(S.courses,rc,o=>o.name)}</select><select data-a="rsels">${op(c.students,rs,o=>o.n||'(sin nombre)')}</select></div>`;
  const st=c.students.find(x=>x.id==rs);
- if(!st)return h+'<p>Añade alumnos al curso en Gestión.</p>';
+ if(!st)return h+'<p>A?ade alumnos al curso en Gesti篓庐n.</p>';
  h+='@@HERO@@';
  const f2=x=>x===null||x===undefined?'':x.toFixed(2),shs=su=>S.sheets[c.id+'|'+su.id]||{cols:[],g:{}};
  h+='<div class="w gradebook-container"><table class="gradebook-table"><thead><tr><th>Asignatura</th>'+S.cats.map(k=>`<th style="background:${k.color}">${esc(k.name)}</th>`).join('')+'<th>Media</th></tr></thead><tbody>';
@@ -621,37 +621,37 @@ function resumen(){
   const sh=shs(su);if(!sh.cols.length)return;
   h+=`<details><summary>${esc(su.name)}</summary><div class="w gradebook-container"><table class="gradebook-table">`+sh.cols.map(col=>{
    const g=sh.g[st.id+'|'+col.id]??'',bg=`style="background:${cat(col.k).color}"`;
-   return `<tr><td ${bg}>${esc(col.n||'—')}</td><td ${bg}>${esc(g)}</td></tr>`}).join('')+'</table></div></details>';
+   return `<tr><td ${bg}>${esc(col.n||'隆陋')}</td><td ${bg}>${esc(g)}</td></tr>`}).join('')+'</table></div></details>';
  });
  return h;
 }
 function gest(){
  let h='<section><h2>Cursos y asignaturas</h2>';
  S.courses.forEach(c=>{
-  h+=`<div class="row"><b>${esc(c.name)}</b><button class="x" data-a="delcourse" data-c="${c.id}" title="Eliminar curso">×</button>`
-   +c.subjects.map(s=>`<span class="ch">${esc(s.name)}<button class="x" data-a="delsub" data-c="${c.id}" data-s="${s.id}">×</button></span>`).join('')
-   +`<input id="ns_${c.id}" placeholder="Nueva asignatura"><button class="b" data-a="addsub" data-c="${c.id}">Añadir</button></div>`;
+  h+=`<div class="row"><b>${esc(c.name)}</b><button class="x" data-a="delcourse" data-c="${c.id}" title="Eliminar curso">隆脕</button>`
+   +c.subjects.map(s=>`<span class="ch">${esc(s.name)}<button class="x" data-a="delsub" data-c="${c.id}" data-s="${s.id}">隆脕</button></span>`).join('')
+   +`<input id="ns_${c.id}" placeholder="Nueva asignatura"><button class="b" data-a="addsub" data-c="${c.id}">A?adir</button></div>`;
  });
- h+='<div class="row"><input id="nc" placeholder="Nuevo curso (ej. Sexto)"><button class="b" data-a="addcourse">Añadir curso</button></div></section>';
- h+='<section><h2>Formas de evaluación</h2>';
+ h+='<div class="row"><input id="nc" placeholder="Nuevo curso (ej. Sexto)"><button class="b" data-a="addcourse">A?adir curso</button></div></section>';
+ h+='<section><h2>Formas de evaluaci篓庐n</h2>';
  S.types.forEach(t=>{
-  h+=`<div class="row"><span><span class="sw" style="background:${t.color}"></span><b>${esc(t.name)}</b>: ${t.kind=='num'?'0 a 10':t.opts.map(o=>esc(o.l)+' ('+o.v+')').join(', ')}</span><button class="x" data-a="deltype" data-t="${t.id}">×</button></div>`;
+  h+=`<div class="row"><span><span class="sw" style="background:${t.color}"></span><b>${esc(t.name)}</b>: ${t.kind=='num'?'0 a 10':t.opts.map(o=>esc(o.l)+' ('+o.v+')').join(', ')}</span><button class="x" data-a="deltype" data-t="${t.id}">隆脕</button></div>`;
  });
- h+=`<div class="row"><input id="nt_n" placeholder="Nombre"><input type="color" id="nt_c" value="#f8e0b0"><select id="nt_k"><option value="num">Numérico 0-10</option><option value="opt">Opciones</option></select><input id="nt_o" placeholder="Opciones: Sí=10, No=0" size="34"><button class="b" data-a="addtype">Añadir forma</button></div></section>`;
+ h+=`<div class="row"><input id="nt_n" placeholder="Nombre"><input type="color" id="nt_c" value="#f8e0b0"><select id="nt_k"><option value="num">Num篓娄rico 0-10</option><option value="opt">Opciones</option></select><input id="nt_o" placeholder="Opciones: S篓陋=10, No=0" size="34"><button class="b" data-a="addtype">A?adir forma</button></div></section>`;
  if(!S.courses.find(x=>x.id==gc))gc=S.courses[0]?S.courses[0].id:null;
  const gcc=S.courses.find(x=>x.id==gc);
  h+='<section><h2>Alumnos por curso</h2>';
  if(!gcc)h+='<p>Crea primero un curso.</p>';
  else{
   h+=`<div class="row"><select data-a="gselc">${S.courses.map(o=>`<option value="${o.id}" ${o.id==gc?'selected':''}>${esc(o.name)}</option>`).join('')}</select></div>`;
-  h+='<div class="sg">';gcc.students.forEach(st=>{h+=`<div class="row"><input data-a="gsn" data-c="${gc}" data-s="${st.id}" value="${esc(st.n)}" placeholder="Nombre" size="20"><button class="x" data-a="delstu" data-c="${gc}" data-s="${st.id}" title="Eliminar alumno">×</button></div>`});h+='</div>';
-  h+=`<div class="row"><input id="na_${gc}" placeholder="Nuevo alumno" size="30"><button class="b" data-a="addstu" data-c="${gc}">Añadir</button></div>`;
+  h+='<div class="sg">';gcc.students.forEach(st=>{h+=`<div class="row"><input data-a="gsn" data-c="${gc}" data-s="${st.id}" value="${esc(st.n)}" placeholder="Nombre" size="20"><button class="x" data-a="delstu" data-c="${gc}" data-s="${st.id}" title="Eliminar alumno">隆脕</button></div>`});h+='</div>';
+  h+=`<div class="row"><input id="na_${gc}" placeholder="Nuevo alumno" size="30"><button class="b" data-a="addstu" data-c="${gc}">A?adir</button></div>`;
  }
  h+='</section>';
- h+='<section><h2>Tipos de excursión</h2>'+S.exTypes.map(x=>`<div class="row"><input data-a="xtn" data-t="${x.id}" value="${esc(x.name)}"><label><input type="checkbox" data-a="xtp" data-t="${x.id}" ${x.pay?'checked':''}> con pago</label><button class="x" data-a="delxt" data-t="${x.id}" title="Eliminar">×</button></div>`).join('')+'<div class="row"><input id="xt_n" placeholder="Nuevo tipo"><label><input type="checkbox" id="xt_p"> con pago</label><button class="b" data-a="addxt">Añadir</button></div></section>';
- h+=`<section><h2>Tipo <small id="csum" style="color:${Math.abs(catTot()-100)>0.01?'#a33':'inherit'}">Σ ${+catTot().toFixed(1)}%</small></h2>`+S.cats.map(k=>`<div class="row"><input data-a="catn" data-k="${k.id}" value="${esc(k.name)}"><input type="color" data-a="catc" data-k="${k.id}" value="${k.color}"><input type="number" min="0" max="100" step="any" style="width:80px" data-a="catp" data-k="${k.id}" value="${k.pct}"> %</div>`).join('')+'<small>La media de cada tipo se calcula con sus columnas y se pondera con su %.</small></section>';
- h+=`<section><h2>Saberes básicos</h2><div class="row"><span>${S.saberes?esc(S.saberes.nivel||'Cargados')+': '+S.saberes.areas.length+' áreas':'Sin cargar'}</span><button class="b" data-a="impsab">Cargar saberes (JSON)</button></div><small>Al cargar se sustituyen los saberes actuales.</small></section>`;
- h+=`<section><h2>Copia de seguridad</h2><div class="row"><button class="b" data-a="exp">Descargar copia</button><button class="b" data-a="imp">Restaurar copia</button></div><div class="row"><button class="b" data-a="loadbase">Cargar base.json</button><small style="margin-left:8px;color:var(--muted)">(si no se cargó automáticamente)</small></div></section>`;
+ h+='<section><h2>Tipos de excursi篓庐n</h2>'+S.exTypes.map(x=>`<div class="row"><input data-a="xtn" data-t="${x.id}" value="${esc(x.name)}"><label><input type="checkbox" data-a="xtp" data-t="${x.id}" ${x.pay?'checked':''}> con pago</label><button class="x" data-a="delxt" data-t="${x.id}" title="Eliminar">隆脕</button></div>`).join('')+'<div class="row"><input id="xt_n" placeholder="Nuevo tipo"><label><input type="checkbox" id="xt_p"> con pago</label><button class="b" data-a="addxt">A?adir</button></div></section>';
+ h+=`<section><h2>Tipo <small id="csum" style="color:${Math.abs(catTot()-100)>0.01?'#a33':'inherit'}">娄虏 ${+catTot().toFixed(1)}%</small></h2>`+S.cats.map(k=>`<div class="row"><input data-a="catn" data-k="${k.id}" value="${esc(k.name)}"><input type="color" data-a="catc" data-k="${k.id}" value="${k.color}"><input type="number" min="0" max="100" step="any" style="width:80px" data-a="catp" data-k="${k.id}" value="${k.pct}"> %</div>`).join('')+'<small>La media de cada tipo se calcula con sus columnas y se pondera con su %.</small></section>';
+ h+=`<section><h2>Saberes b篓垄sicos</h2><div class="row"><span>${S.saberes?esc(S.saberes.nivel||'Cargados')+': '+S.saberes.areas.length+' 篓垄reas':'Sin cargar'}</span><button class="b" data-a="impsab">Cargar saberes (JSON)</button></div><small>Al cargar se sustituyen los saberes actuales.</small></section>`;
+ h+=`<section><h2>Copia de seguridad</h2><div class="row"><button class="b" data-a="exp">Descargar copia</button><button class="b" data-a="imp">Restaurar copia</button></div><div class="row"><button class="b" data-a="loadbase">Cargar base.json</button><small style="margin-left:8px;color:var(--muted)">(si no se carg篓庐 autom篓垄ticamente)</small></div></section>`;
  h+=`<section class="drive-section"><h2>Google Drive</h2><div id="drive-status" class="drive-status"><span class="dot disconnected"></span><span id="drive-status-text">Desconectado</span></div><div class="drive-actions"><button class="b" id="drive-connect" data-a="drive-connect">Conectar con Google Drive</button><button class="b" id="drive-save" data-a="drive-save" style="display:none">Guardar en Drive</button></div><div id="drive-last-save" class="drive-info" style="display:none"></div><div id="drive-error" class="drive-error" style="display:none"></div></section>`;
   return '<div class="gestion">'+h+'</div>';
 }
@@ -701,7 +701,7 @@ document.addEventListener('change',e=>{
 });
 document.getElementById('imp').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;
- const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.types||!o.courses)throw 0;S=o;mig();R()}catch(x){alert('Archivo no válido')}};r.readAsText(f);
+ const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.types||!o.courses)throw 0;S=o;mig();R()}catch(x){alert('Archivo no v篓垄lido')}};r.readAsText(f);
 });
 document.getElementById('impsab').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;
@@ -711,7 +711,7 @@ document.getElementById('impsab').addEventListener('change',e=>{
   const ok=new Set();o.areas.forEach(a=>a.saberes_basicos.forEach(b=>ok.add(a.asignatura+'|'+b.bloque)));
   Object.values(S.sheets).forEach(sh=>sh.cols.forEach(c=>{c.sab=(c.sab||[]).filter(k=>ok.has(k))}));
   R();
- }catch(x){alert('Archivo de saberes no válido')}e.target.value=''};r.readAsText(f);
+ }catch(x){alert('Archivo de saberes no v篓垄lido')}e.target.value=''};r.readAsText(f);
 });
 let dr=null;
 document.addEventListener('pointerdown',e=>{
@@ -741,38 +741,38 @@ document.addEventListener('click',async e=>{
  const d=b.dataset,a=d.a;
  if(a=='tab'){const prev=tab;tab=d.v;if(tab==='g')setTimeout(driveMaybeInitUI,0);return R()}
  if(a=='sab'){
-  if(!S.saberes)return alert('Carga primero los saberes en Gestión.');
+  if(!S.saberes)return alert('Carga primero los saberes en Gesti篓庐n.');
   const col=sheet().cols.find(x=>x.id==d.c);sabCol=d.c;
   const c=S.courses.find(x=>x.id==S.cur.c),su=c.subjects.find(x=>x.id==S.cur.s);
   const f=(col.sab||[])[0],fi=f?S.saberes.areas.findIndex(a=>a.asignatura==f.slice(0,f.indexOf('|'))):-1;
   sabArea=fi>=0?fi:guess(su.name);dlg();document.getElementById('dl').showModal();return;
  }
  if(a=='sabx'){document.getElementById('dl').close();return}
- if(a=='addf'){const f=document.getElementById('fd');f.innerHTML=`<h2>Nueva falta</h2><div class="row"><input type="date" id="f_d" value="${hoy()}"><input id="f_t" placeholder="Descripción" size="30"></div><div class="row"><button class="b" data-a="savef" data-s="${d.s}" data-c="${d.c}">Guardar</button><button class="b" data-a="canf">Cancelar</button></div>`;f.showModal();return}
+ if(a=='addf'){const f=document.getElementById('fd');f.innerHTML=`<h2>Nueva falta</h2><div class="row"><input type="date" id="f_d" value="${hoy()}"><input id="f_t" placeholder="Descripci篓庐n" size="30"></div><div class="row"><button class="b" data-a="savef" data-s="${d.s}" data-c="${d.c}">Guardar</button><button class="b" data-a="canf">Cancelar</button></div>`;f.showModal();return}
  if(a=='canf'){document.getElementById('fd').close();return}
  if(a=='addstu'){const n=val_('na_'+d.c);if(!n)return;S.courses.find(x=>x.id==d.c).students.push({id:uid(),n});foc='na_'+d.c}
- else if(a=='delstu'){if(!confirm('¿Eliminar alumno y sus notas?'))return;const c=S.courses.find(x=>x.id==d.c);c.students=c.students.filter(x=>x.id!=d.s);delete S.att[d.s];Object.keys(S.exm).filter(k=>k.endsWith('|'+d.s)).forEach(k=>delete S.exm[k]);Object.values(S.sheets).forEach(sh=>Object.keys(sh.g).filter(k=>k.startsWith(d.s+'|')).forEach(k=>delete sh.g[k]))}
+ else if(a=='delstu'){if(!confirm('?Eliminar alumno y sus notas?'))return;const c=S.courses.find(x=>x.id==d.c);c.students=c.students.filter(x=>x.id!=d.s);delete S.att[d.s];Object.keys(S.exm).filter(k=>k.endsWith('|'+d.s)).forEach(k=>delete S.exm[k]);Object.values(S.sheets).forEach(sh=>Object.keys(sh.g).filter(k=>k.startsWith(d.s+'|')).forEach(k=>delete sh.g[k]))}
  else if(a=='savef'){const dt=val_('f_d');if(!dt)return;(S.att[d.s]=S.att[d.s]||[]).push({id:uid(),c:d.c,d:dt,t:val_('f_t'),j:false});S.att[d.s].sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);document.getElementById('fd').close()}
  else if(a=='addac'){(S.ac[S.cur.c]=S.ac[S.cur.c]||[]).push({id:uid(),n:''})}
- else if(a=='delac'){if(!confirm('¿Eliminar columna y sus faltas?'))return;const c=S.courses.find(x=>x.id==S.cur.c);S.ac[c.id]=S.ac[c.id].filter(x=>x.id!=d.c);c.students.forEach(st=>{S.att[st.id]=(S.att[st.id]||[]).filter(f=>f.c!=d.c)})}
- else if(a=='delf'){if(!confirm('¿Eliminar falta?'))return;S.att[d.s]=(S.att[d.s]||[]).filter(f=>f.id!=d.f)}
+ else if(a=='delac'){if(!confirm('?Eliminar columna y sus faltas?'))return;const c=S.courses.find(x=>x.id==S.cur.c);S.ac[c.id]=S.ac[c.id].filter(x=>x.id!=d.c);c.students.forEach(st=>{S.att[st.id]=(S.att[st.id]||[]).filter(f=>f.c!=d.c)})}
+ else if(a=='delf'){if(!confirm('?Eliminar falta?'))return;S.att[d.s]=(S.att[d.s]||[]).filter(f=>f.id!=d.f)}
  else if(a=='addexc'){(S.exc[S.cur.c]=S.exc[S.cur.c]||[]).push({id:uid(),n:'',d:'',t:S.exTypes[0].id})}
- else if(a=='delexc'){if(!confirm('¿Eliminar excursión?'))return;S.exc[S.cur.c]=S.exc[S.cur.c].filter(x=>x.id!=d.e);Object.keys(S.exm).filter(k=>k.startsWith(d.e+'|')).forEach(k=>delete S.exm[k])}
+ else if(a=='delexc'){if(!confirm('?Eliminar excursi篓庐n?'))return;S.exc[S.cur.c]=S.exc[S.cur.c].filter(x=>x.id!=d.e);Object.keys(S.exm).filter(k=>k.startsWith(d.e+'|')).forEach(k=>delete S.exm[k])}
  else if(a=='addxt'){const n=val_('xt_n');if(!n)return;S.exTypes.push({id:uid(),name:n,pay:document.getElementById('xt_p').checked})}
  else if(a=='delxt'){if(S.exTypes.length<2)return;if(Object.values(S.exc).some(l=>l.some(e=>e.t==d.t)))return alert('Hay excursiones que usan este tipo.');S.exTypes=S.exTypes.filter(x=>x.id!=d.t)} else if(a=='addcol'){sheet().cols.push({id:uid(),n:'',t:S.types[0].id,k:S.cats[0].id,sab:[]})}
- else if(a=='delcol'){if(!confirm('¿Eliminar columna?'))return;const sh=sheet();sh.cols=sh.cols.filter(x=>x.id!=d.c)}
+ else if(a=='delcol'){if(!confirm('?Eliminar columna?'))return;const sh=sheet();sh.cols=sh.cols.filter(x=>x.id!=d.c)}
  else if(a=='addcourse'){const n=val_('nc');if(!n)return;S.courses.push({id:uid(),name:n,subjects:[],students:[]})}
- else if(a=='delcourse'){if(!confirm('¿Eliminar el curso y todas sus notas?'))return;
+ else if(a=='delcourse'){if(!confirm('?Eliminar el curso y todas sus notas?'))return;
   S.courses=S.courses.filter(x=>x.id!=d.c);delete S.exc[d.c];delete S.ac[d.c];Object.keys(S.sheets).filter(k=>k.startsWith(d.c+'|')).forEach(k=>delete S.sheets[k])}
  else if(a=='addsub'){const n=val_('ns_'+d.c);if(!n)return;S.courses.find(x=>x.id==d.c).subjects.push({id:uid(),name:n})}
- else if(a=='delsub'){if(!confirm('¿Eliminar la asignatura y sus notas?'))return;
+ else if(a=='delsub'){if(!confirm('?Eliminar la asignatura y sus notas?'))return;
   const c=S.courses.find(x=>x.id==d.c);c.subjects=c.subjects.filter(x=>x.id!=d.s);delete S.sheets[d.c+'|'+d.s]}
  else if(a=='addtype'){
   const n=val_('nt_n'),k=val_('nt_k');if(!n)return;
   let opts=[];
   if(k=='opt'){
    opts=val_('nt_o').split(',').map(x=>x.split('=')).filter(p=>p[0].trim()&&!isNaN(parseFloat(p[1]))).map(p=>({l:p[0].trim(),v:parseFloat(p[1])}));
-   if(!opts.length)return alert('Formato de opciones: Sí=10, No=0');
+   if(!opts.length)return alert('Formato de opciones: S篓陋=10, No=0');
   }
   S.types.push({id:uid(),name:n,color:document.getElementById('nt_c').value,kind:k,opts});
  }
@@ -783,8 +783,11 @@ document.addEventListener('click',async e=>{
   S.types=S.types.filter(x=>x.id!=d.t);
  }
  else if(a=='savebase'){
-   const f=new File([JSON.stringify(S)],'base.json',{type:'application/json'});
-   const l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;l.click();
+   if(driveToken && driveFileId){
+     await driveSaveToDrive();
+   }else{
+     alert('Primero conecta con Google Drive desde la pesta帽a Gesti贸n');
+   }
    return;
   }
  else if(a=='exp'){
@@ -798,8 +801,8 @@ document.addEventListener('click',async e=>{
     const data=await res.json();
     if(data.types && data.courses){
       S=data;mig();R();alert('base.json cargado correctamente');
-    }else alert('base.json no tiene formato válido');
-  }else alert('No se encontró base.json (usa servidor local: python -m http.server)');
+    }else alert('base.json no tiene formato v篓垄lido');
+  }else alert('No se encontr篓庐 base.json (usa servidor local: python -m http.server)');
   }
   else if(a=='drive-connect'){await driveConnect();return;}
   else if(a=='drive-save'){await driveSaveToDrive();return;}
