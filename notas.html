@@ -146,7 +146,7 @@ td.fa{min-width:220px}
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <!-- Google Drive API v3 will be loaded dynamically -->
 </head><body>
-<header class="additio-navbar"><div class="additio-navbar__title"><span class="logo">N</span><span class="t">Cuaderno de notas</span></div><nav class="additio-tabs"><button class="additio-tab active" data-a="tab" data-v="n">Notas</button><button class="additio-tab" data-a="tab" data-v="a">Asistencias</button><button class="additio-tab" data-a="tab" data-v="e">Excursiones</button><button class="additio-tab" data-a="tab" data-v="r">Resumen</button><button class="additio-tab" data-a="tab" data-v="g">Gestión</button></nav><div style="display:flex;gap:8px;margin-left:auto"><button class="b" data-a="savebase" title="Guardar como base.json" style="width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center">💾</button><button class="send" data-a="exp" title="Descargar copia de seguridad (JSON)">Descargar copia</button></div></header>
+<header class="additio-navbar"><div class="additio-navbar__title"><span class="logo">N</span><span class="t">Cuaderno de notas</span></div><nav class="additio-tabs"><button class="additio-tab active" data-a="tab" data-v="n">Notas</button><button class="additio-tab" data-a="tab" data-v="a">Asistencias</button><button class="additio-tab" data-a="tab" data-v="e">Excursiones</button><button class="additio-tab" data-a="tab" data-v="r">Resumen</button><button class="additio-tab" data-a="tab" data-v="g">Gestión</button></nav><div style="display:flex;gap:8px;margin-left:auto;align-items:center"><div id="drive-navbar-status" style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--radius-full);background:var(--soft);font-size:12px;color:var(--muted)"><span id="drive-navbar-dot" class="dot disconnected" style="width:8px;height:8px;border-radius:50%;flex-shrink:0"></span><span id="drive-navbar-text" style="font-size:12px">Drive: Desconectado</span></div><button class="b" id="drive-navbar-connect" data-a="drive-navbar-connect" title="Conectar con Google Drive" style="width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center">☁</button><button class="b" data-a="savebase" title="Guardar en Google Drive (base.json)" style="width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center">💾</button><button class="send" data-a="exp" title="Descargar copia de seguridad (JSON)">Descargar copia</button></div></header>
 <main id="v"></main>
 <input type="file" id="imp" accept=".json" hidden>
 <input type="file" id="impsab" accept=".json" hidden>
@@ -211,6 +211,16 @@ function driveSetStatus(text, className) {
   if (el) el.textContent = text;
   if (dot) {
     dot.className = 'dot ' + (className || '');
+  }
+  // Update navbar status
+  const navText = document.getElementById('drive-navbar-text');
+  const navDot = document.getElementById('drive-navbar-dot');
+  if (navText) navText.textContent = 'Drive: ' + text;
+  if (navDot) navDot.className = 'dot ' + (className || '');
+  // Update connect button visibility
+  const navConnectBtn = document.getElementById('drive-navbar-connect');
+  if (navConnectBtn) {
+    navConnectBtn.style.display = className === 'connected' ? 'none' : 'inline-flex';
   }
 }
 
@@ -652,8 +662,7 @@ function gest(){
  h+=`<section><h2>Tipo <small id="csum" style="color:${Math.abs(catTot()-100)>0.01?'#a33':'inherit'}">Σ ${+catTot().toFixed(1)}%</small></h2>`+S.cats.map(k=>`<div class="row"><input data-a="catn" data-k="${k.id}" value="${esc(k.name)}"><input type="color" data-a="catc" data-k="${k.id}" value="${k.color}"><input type="number" min="0" max="100" step="any" style="width:80px" data-a="catp" data-k="${k.id}" value="${k.pct}"> %</div>`).join('')+'<small>La media de cada tipo se calcula con sus columnas y se pondera con su %.</small></section>';
  h+=`<section><h2>Saberes básicos</h2><div class="row"><span>${S.saberes?esc(S.saberes.nivel||'Cargados')+': '+S.saberes.areas.length+' áreas':'Sin cargar'}</span><button class="b" data-a="impsab">Cargar saberes (JSON)</button></div><small>Al cargar se sustituyen los saberes actuales.</small></section>`;
  h+=`<section><h2>Copia de seguridad</h2><div class="row"><button class="b" data-a="exp">Descargar copia</button><button class="b" data-a="imp">Restaurar copia</button></div><div class="row"><button class="b" data-a="loadbase">Cargar base.json</button><small style="margin-left:8px;color:var(--muted)">(si no se cargó automáticamente)</small></div></section>`;
- h+=`<section class="drive-section"><h2>Google Drive</h2><div id="drive-status" class="drive-status"><span class="dot disconnected"></span><span id="drive-status-text">Desconectado</span></div><div class="drive-actions"><button class="b" id="drive-connect" data-a="drive-connect">Conectar con Google Drive</button><button class="b" id="drive-save" data-a="drive-save" style="display:none">Guardar en Drive</button></div><div id="drive-last-save" class="drive-info" style="display:none"></div><div id="drive-error" class="drive-error" style="display:none"></div></section>`;
-  return '<div class="gestion">'+h+'</div>';
+   return '<div class="gestion">'+h+'</div>';
 }
 function R(){
  document.getElementById('v').innerHTML=({n:notas,a:asis,e:excu,r:resumen,g:gest})[tab]();
@@ -782,12 +791,7 @@ document.addEventListener('click',async e=>{
   if(S.types.length<2)return;
   S.types=S.types.filter(x=>x.id!=d.t);
  }
- else if(a=='savebase'){
-   const f=new File([JSON.stringify(S)],'base.json',{type:'application/json'});
-   const l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;l.click();
-   return;
-  }
- else if(a=='exp'){
+   else if(a=='exp'){
   const f=new File([JSON.stringify(S)],'notas-'+hoy()+'.json',{type:'application/json'});
   const l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;l.click();
   return;
@@ -801,8 +805,17 @@ document.addEventListener('click',async e=>{
     }else alert('base.json no tiene formato válido');
   }else alert('No se encontró base.json (usa servidor local: python -m http.server)');
   }
+  else if(a=='drive-navbar-connect'){await driveConnect();return;}
   else if(a=='drive-connect'){await driveConnect();return;}
   else if(a=='drive-save'){await driveSaveToDrive();return;}
+  else if(a=='savebase'){
+    if(driveToken && driveFileId){
+      await driveSaveToDrive();
+    }else{
+      alert('Primero conecta con Google Drive');
+    }
+    return;
+  }
   else if(a=='imp'){return document.getElementById('imp').click()}
  else if(a=='impsab'){return document.getElementById('impsab').click()}
  R();
