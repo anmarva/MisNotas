@@ -192,6 +192,8 @@ async function init(){
   }
   mig();
   R();
+  // Auto-connect to Google Drive on page load
+  await driveAutoConnect();
 }
 
 init();
@@ -466,6 +468,25 @@ async function driveConnect() {
 function driveMaybeInitUI() {
   if (tab === 'g' && !driveInitialized) {
     driveInitialized = true;
+  }
+}
+
+async function driveAutoConnect() {
+  if (driveToken && driveFileId) {
+    // Already connected, load from Drive
+    await driveLoadFromDrive();
+    return;
+  }
+  try {
+    driveSetStatus('Conectando automáticamente...', 'connecting');
+    await driveLoadGapi();
+    await driveGetToken();
+    await driveLoadFromDrive();
+  } catch (e) {
+    // Auto-connect failed (likely blocked by browser), keep local data
+    console.log('Auto-connect to Drive failed:', e.message);
+    driveSetStatus('Desconectado (clic para conectar)', 'disconnected');
+    driveShowSaveButton(false);
   }
 }
 
