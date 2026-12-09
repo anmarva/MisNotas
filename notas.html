@@ -317,8 +317,19 @@ async function driveFindFile() {
     { headers: { 'Authorization': `Bearer ${token}` } }
   );
   if (!res.ok) {
+    const errorBody = await res.text();
+  
+    console.error('Error Google Drive:', {
+      status: res.status,
+      statusText: res.statusText,
+      body: errorBody
+    });
+  
     if (res.status === 401) driveToken = null;
-    throw new Error('Error buscando archivo: ' + res.status);
+  
+    throw new Error(
+      `Error buscando archivo: ${res.status} - ${errorBody}`
+    );
   }
   const data = await res.json();
   return data.files || [];
